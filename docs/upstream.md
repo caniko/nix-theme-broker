@@ -3,6 +3,9 @@
 The broker deliberately does not copy Stylix target implementations. Generic
 targets remain owned by Stylix; the broker only coordinates their enable flags.
 
+Provider selection is global for v1; for a per-target Stylix override escape
+hatch, see `adr/0006-per-target-generated-selection.md`.
+
 ## OpenCode v2
 
 At the pinned revisions, Stylix's OpenCode target emits the v1 flat theme
@@ -25,13 +28,16 @@ supports v2. See [OpenCode v2 integration](opencode-v2.md).
 T3 Code environment themes are integrated through the `nix-t3code` Home Manager
 module rather than a Stylix target. The broker writes
 `programs.t3code.themes.theme-broker` (an `EnvironmentThemeFile`, `version = 1`)
-and defaults `programs.t3code.defaultTheme`; nix-t3code owns the schema and
-writes `<T3 home>/userdata/themes/<id>.json`. No T3 Code implementation is
-copied into this repository.
+and sets `programs.t3code.defaultTheme` with `mkDefault` so users can override
+it. nix-t3code owns the schema and writes `<T3 home>/userdata/themes/<id>.json`.
+The broker does not copy any T3 Code implementation.
 
-Upstream coordination of environment theming (desktop clients of a service-hosted
-environment, and the `defaultThemeSetAt` generation contract) is open in
+Current tests cover Home Manager stub composition across dark/light selections
+and accents. Upstream coordination on desktop clients of a service-hosted
+environment and the `defaultThemeSetAt` generation contract remains open in
 [T3 Code discussion #33003](https://github.com/pingdotgg/t3code/discussions/33003).
+
+## COSMIC
 
 The temporary COSMIC manager target is tracked upstream in
 [Stylix issue #265](https://github.com/nix-community/stylix/issues/265).
@@ -42,6 +48,3 @@ Remove `targets/cosmic-manager.nix` and its registry entry when Stylix ships a
 compatible COSMIC target with the required palette and v2 frosted-theme
 behavior. Until then, `cosmicLib` and the COSMIC module options remain explicit
 integration inputs.
-
-Per-target provider selection was considered and rejected for v1; see
-`adr/0006-per-target-generated-selection.md`.

@@ -1,15 +1,16 @@
 # Theme Broker for Nix
 
-This flake exposes a palette-neutral `themeBroker` module and provider library.
+The palette-neutral `themeBroker` module and provider library normalize
 Gruvbox's six variants, Catppuccin's four appearances, Rosé Pine's three
 variants, and Blackbox's true-black dark, near-white light, warm-accent honey,
-and rose-pink pink/pink-light variants normalize into semantic roles, ANSI,
-Base16, and optional Base24 projections. The broker also ships
-curated Gruvbox Vim/Neovim/VS Code/cursor adapters, complete pinned
-Catppuccin target renderers, and a deterministic generated/native backend
+and rose-pink pink/pink-light variants into semantic roles, ANSI, Base16, and
+optional Base24 projections. The flake exports `themeBroker` modules for NixOS,
+Home Manager, and nix-darwin (disabled by default on all three), curated
+Gruvbox Vim/Neovim/VS Code/cursor adapters, pinned Catppuccin target renderers
+(excluding the v1 OpenCode port), and a deterministic generated/native backend
 resolver.
 
-For example, the Atlas Home Manager profile selects `gruvbox/dark-hard` and
+The Atlas Home Manager profile selects `gruvbox/dark-hard` and
 lets Stylix consume the broker's Base16 projection:
 
 ```nix
@@ -23,9 +24,8 @@ themeBroker = {
 ```
 
 Enroll the cursor target to select a provider-native cursor. Dark Gruvbox
-variants use `Bibata-Original-Amber`; light variants use
-`Bibata-Original-Classic`. Catppuccin uses its official flavor/accent cursor
-package.
+variants use `Bibata-Original-Amber`, light variants `Bibata-Original-Classic`.
+Catppuccin uses its official flavor/accent cursor package.
 
 ```nix
 themeBroker.targets.cursors.backend = "auto";
@@ -46,14 +46,15 @@ themeBroker = {
 };
 ```
 
-Generic target IDs come from the checked-in `lib/generated-targets.nix`
-compatibility registry for the pinned Stylix release. Stylix owns generic target
-implementations; the broker supplies temporary COSMIC and OpenCode v2 engines
-where the pinned integrations are not compatible.
+The checked-in `lib/generated-targets.nix` compatibility registry lists
+generic target IDs for pinned Stylix. Stylix owns their implementations; the
+broker supplies temporary COSMIC and OpenCode v2 engines where pinned
+integrations are incompatible.
 
-Use `backend = "generated"` to force Stylix, `backend = "native"` to require
-an allowed adapter, or `backend = "auto"` (the default) to prefer an exact
-native adapter. Inspect `themeBroker.resolved.targets` with `nix eval --json`.
+Use `backend = "generated"` for the generated engine (Stylix for Stylix-backed
+targets), `backend = "native"` to require an allowed adapter, or
+`backend = "auto"` (the default) to prefer an exact native adapter. Inspect
+`themeBroker.resolved.targets` with `nix eval --json`.
 
 ## OpenCode v2 terminal themes
 
@@ -68,23 +69,33 @@ themeBroker.opencode.cliSettings = {
 };
 ```
 
-The Home Manager target writes `opencode/themes/theme-broker.json` and selects
-it in `opencode/cli.json` under the configured XDG config directory. The mode
+Under the configured XDG config directory, the Home Manager target writes
+`opencode/themes/theme-broker.json` and selects it in `opencode/cli.json`. Mode
 defaults to the selected variant's light/dark appearance. See
 [OpenCode v2 integration](docs/opencode-v2.md) for settings composition and
 migration from the pinned v1 integrations.
 
-Consumers may register relative wallpaper collections under
-`themeBroker.registry.wallpapers`. The selected collection is exposed as
-`themeBroker.selected.wallpapers`; the consumer still owns the source root and
-desktop wallpaper configuration. `lib.readWallpaperCatalog` loads a
-`theme-broker.wallpapers/v1` catalog file (`{ schema, providers }`) into a
-validated registry. `lib.hasAdapter { provider, variant, target, platform; allowedTiers ? all; }`
-reports whether an auto-safe built-in adapter covers that selection, target
-(aliases accepted) and platform, so consumers can request `auto` only where
-one does. Accent and override fidelity are still checked by the resolver.
+Consumers can register relative wallpaper collections under
+`themeBroker.registry.wallpapers`. The broker exposes the matching collection
+as `themeBroker.selected.wallpapers`; consumers own the source root and desktop
+wallpaper configuration. `lib.readWallpaperCatalog` loads a
+`theme-broker.wallpapers/v1` catalog file (`{ schema, providers }`) into a validated
+registry. `lib.hasAdapter { provider, variant, target, platform; allowedTiers ? all; }`
+checks for an auto-safe built-in adapter for the selection, target (aliases
+accepted), and platform, so consumers can request `auto` only where one
+exists. The resolver still checks accent and override fidelity.
 
 The flake exports `packages.<system>.support-matrix-json` and
 `support-matrix-markdown`, plus the provider, normalized-theme, wallpaper
 catalog, and adapter schemas. Nix evaluation reads only locked inputs and
 reviewed files; updater scripts never run during a build.
+
+## Documentation
+
+- **Reference:** [Options](docs/options.md), [providers](docs/providers.md),
+  [native adapters](docs/native-adapters.md), [support matrix](docs/support-matrix.md)
+- **Extend:** [Custom providers](docs/custom-provider.md), [custom adapters](docs/custom-adapter.md)
+- **Migrate and troubleshoot:** [Catppuccin migration](docs/migration-catppuccin.md),
+  [Stylix migration](docs/migration-stylix.md), [troubleshooting](docs/troubleshooting.md)
+- **Maintenance:** [Updating pins](docs/updating.md), [versioning](docs/versioning.md),
+  [release checklist](docs/releasing.md), [upstream coordination](docs/upstream.md)

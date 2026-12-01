@@ -1,7 +1,7 @@
 # Updating pinned inputs
 
-Maintenance commands take explicit realized source paths. They never run from
-Nix evaluation or a build sandbox.
+Pass explicit realized source paths to maintenance commands. These commands
+never run during Nix evaluation or in a build sandbox.
 
 ```text
 python3 scripts/update-catppuccin.py /path/to/catppuccin-palette --write-golden
@@ -13,11 +13,17 @@ python3 scripts/update-golden.py --write     # rewrite after reviewing a diff
 python3 scripts/update-golden.py --refresh-source # provenance only; refuses color changes
 ```
 
-After an update, inspect the provider, manifest, golden, and support-matrix
-diffs together. An upstream target removal or a changed native capability is a
-review item; it is never silently accepted by a build.
+After an update, review the provider, manifest, golden, and support-matrix
+diffs together. Flake checks parse the updater scripts' Python ASTs, evaluate
+without import from derivation (IFD), run the shared variant/accent conformance
+harness (with pinned Tinted Base16 comparisons for Catppuccin, Gruvbox, and
+Rosé Pine, plus canonical-source comparison for Gruvbox), and guard against
+stale output with palette, manifest, golden, and support-matrix comparisons.
+Review upstream target removals and native capability changes explicitly; builds
+never accept them silently. Exact upstream revisions live in `flake.lock`,
+provider snapshots, and adapter descriptors rather than a separate prose table.
 
 `canix-update.toml` registers the provenance refresh after dependency updates.
-It verifies the existing golden values against both provider output and the
-new pinned Tinted source before advancing the source revision. Color changes
-remain an explicit review item; the unattended operation does not rewrite them.
+Before advancing the source revision, the refresh verifies existing golden
+values against both provider output and the new pinned Tinted source.
+Unattended refreshes do not rewrite color changes; review them explicitly.

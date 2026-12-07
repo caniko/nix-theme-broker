@@ -17,8 +17,11 @@ For Stylix-backed targets, use `backend = "generated"` to select Stylix.
 
 An accent mismatch is graded `partial` regardless of
 `policy.requireAccentFidelity`; when `policy.requireAccentFidelity = true`, the
-policy rejects that candidate, and `auto` never selects a `partial` candidate.
-The broker never changes unrelated Base16 syntax colors.
+policy rejects that candidate. An effective `auto` request never selects a
+`partial` candidate (note that a target configured with `backend = "auto"` when
+`policy.defaultBackend = "native"` resolves as `native` and can still select a
+`partial` adapter unless `requireAccentFidelity = true`). The broker never
+changes unrelated Base16 syntax colors.
 
 A CI run that fails within seconds during action setup with `A task was
 canceled` at `Getting action download info` usually hit a transient

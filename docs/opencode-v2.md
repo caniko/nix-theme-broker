@@ -22,10 +22,13 @@ themeBroker = {
 
 `generated` selects the `opencode-v2` engine explicitly; `auto` follows
 `policy.defaultBackend` and selects `opencode-v2` under the default policy when
-no eligible exact, auto-safe custom native adapter wins. Inspect the choice at
-`themeBroker.resolved.targets.opencode.engine`. The active native registry
-excludes pinned Catppuccin OpenCode because it writes v1 settings. An explicit
-`native` request requires a registered compatible custom adapter.
+no eligible exact, auto-safe custom native adapter wins. Inspect the backend
+decision at `themeBroker.resolved.targets.opencode.backend`, and check
+`themeBroker.resolved.targets.opencode.engine` when the generated backend is
+selected (`.engine` is absent when a custom native adapter wins). The active
+native registry excludes pinned Catppuccin OpenCode because it writes v1
+settings. An explicit `native` request requires a registered compatible custom
+adapter.
 
 ## Generated files
 

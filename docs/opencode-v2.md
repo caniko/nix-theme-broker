@@ -81,10 +81,10 @@ theme with the same filename can replace the global theme.
 ## Upstream format
 
 The implementation follows the [v2 theme reference](https://opencode.ai/v2/docs/cli/theme)
-and the complete Theme Tool contract inspected on 2026-10-03 in
-[`index-CQ7B4SMg.js`](https://opencode.ai/theme/assets/index-CQ7B4SMg.js).
-`tests/fixtures/opencode-v2-theme.schema.json` records the emitted subset of
-that contract. The advertised theme-schema endpoint returned 404 at
+and the Theme Tool contract inspected on 2026-10-03 in bundle `index-CQ7B4SMg.js`
+(the upstream asset URL is no longer immutable; [`tests/fixtures/opencode-v2-theme.schema.json`](../tests/fixtures/opencode-v2-theme.schema.json)
+is the reproducible checked-in schema recording the emitted subset of that contract).
+The advertised theme-schema endpoint returned 404 at
 inspection, so offline validation uses this reviewed local schema. The check
 generates a default selection for every registered variant, one for each
 declared per-variant accent, and representative named and role override

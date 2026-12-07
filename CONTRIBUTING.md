@@ -11,7 +11,6 @@ nix flake check --no-update-lock-file --all-systems
 nix develop -c python3 providers/gruvbox/update.py
 ```
 
-Update `PLAN_STATUS.md` when a tracked feature or release criterion changes.
 Generated palette, manifest, golden, and support-matrix changes must be
 committed with their source metadata. Upstream coordination belongs in
 `docs/upstream.md`; do not copy upstream target implementations into this

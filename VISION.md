@@ -2,9 +2,9 @@
 
 A palette-neutral theme broker and provider library for Nix. Providers —
 Gruvbox's six variants, Catppuccin's four appearances, Rosé Pine's three
-variants, and Blackbox's single true-black variant — normalize into semantic
-roles, ANSI, Base16, and optional Base24 projections, and a deterministic
-resolver decides which managed targets consume them.
+variants, and Blackbox's five variants (including true-black dark) — normalize
+into semantic roles, ANSI, Base16, and optional Base24 projections, and a
+deterministic resolver decides which managed targets consume them.
 
 ## Problem
 
@@ -59,9 +59,9 @@ schemas.
 
 Unreleased work adds OpenCode v2 terminal theming for every provider (semantic
 tokens, light/dark variants, accent and named/role overrides) and the Blackbox
-true-black provider. Temporary engines are tracked for removal once their pinned
-upstream integrations become compatible; COSMIC depends on an open Stylix
-issue.
+provider, including a true-black dark variant. Temporary engines are tracked
+for removal once their pinned upstream integrations become compatible; COSMIC
+depends on an open Stylix issue.
 
 ## Place in the fleet
 

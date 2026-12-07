@@ -15,8 +15,12 @@ Before tagging a release:
 8. tag only after `trunk` is pushed and all remote checks pass; publish the
    matching GitHub release.
 
-The release gate is intentionally separate from deployment. The project uses
-MIT licensing and publishes immutable version tags; downstream consumers should
-pin a release tag or commit rather than a moving branch. Tag immutability is
-enforced by a repository ruleset that blocks deletion and force-push on
-`refs/tags/v*`.
+The flake qualifies `x86_64-linux`, `aarch64-linux`, and `aarch64-darwin`,
+including real Home Manager, NixOS, and nix-darwin module evaluations. It
+exports a Darwin module but omits packages and checks for `x86_64-darwin`
+because the pinned `nixpkgs` 26.11 dropped that system.
+
+The release gate is separate from deployment. The project uses MIT licensing
+and publishes immutable version tags; downstream consumers should pin a release
+tag or commit, not a moving branch. A repository ruleset blocks deletion and
+force-push on `refs/tags/v*`.

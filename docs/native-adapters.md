@@ -36,9 +36,11 @@ generated support matrix, which is the authoritative per-target list. See
 Simple renderers use the recorded upstream option path. Firefox and the six
 VS Code-family profile renderers set explicit profile options in pinned
 upstream Catppuccin modules instead of copying port implementations. The
-broker disables upstream auto-enrollment, runs a Catppuccin renderer only for
-an explicitly enrolled target, and applies the effective flavor/accent only to
-native targets explicitly enrolled under `themeBroker.targets.<id>`.
+broker disables upstream auto-enrollment and enables a Catppuccin renderer only
+for explicitly enrolled targets under `themeBroker.targets.<id>`. Once any
+broker-managed Catppuccin native target is selected, however, the broker sets
+global `catppuccin.flavor` and `catppuccin.accent`, which pinned upstream
+Catppuccin ports enabled directly outside the broker can also inherit.
 
 The Gruvbox Vim and Neovim adapters pin and hash their upstream sources under
 canonical/maintained trust tiers and are evaluated across all six Gruvbox

@@ -10,7 +10,7 @@ default on all three.
 | `selection.provider` | Registered provider ID (`blackbox`, `catppuccin`, `gruvbox`, or `rose-pine`). |
 | `selection.variant` | Optional provider variant ID; `null` uses the provider default. |
 | `selection.accent` | Optional accent; `null` uses the provider default. |
-| `selection.overrides` | Ordered named, semantic-role, ANSI, Base16, or Base24 overrides (applied in order). |
+| `selection.overrides` | Attrset of override groups (`named`, `roles`, `ansi`, `base16`, `base24`) resolved with fixed precedence: named values resolve first, and explicit role overrides take precedence over accent bindings. |
 | `registry.wallpapers` | Relative wallpaper collections keyed by provider ID. |
 | `manageStylixScheme` | Keep the selected Base16 scheme in Stylix (default `true`). |
 | `policy.defaultBackend` | Effective default: `auto`, `generated`, or `native`. |

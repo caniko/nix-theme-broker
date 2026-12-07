@@ -17,8 +17,9 @@ After an update, review the provider, manifest, golden, and support-matrix
 diffs together. Flake checks parse the updater scripts' Python ASTs, evaluate
 without import from derivation (IFD), run the shared variant/accent conformance
 harness (with pinned Tinted Base16 comparisons for Catppuccin, Gruvbox, and
-Rosé Pine, plus canonical-source comparison for Gruvbox), and guard against
-stale output with palette, manifest, golden, and support-matrix comparisons.
+Rosé Pine), and guard against stale output with palette, manifest, golden, and
+support-matrix comparisons. Canonical `morhetz/gruvbox` source comparison is a
+separate manual check via `python3 scripts/update-gruvbox.py <checkout>`.
 Review upstream target removals and native capability changes explicitly; builds
 never accept them silently. Exact upstream revisions live in `flake.lock`,
 provider snapshots, and adapter descriptors rather than a separate prose table.

@@ -47,9 +47,10 @@ themeBroker = {
 ```
 
 The checked-in `lib/generated-targets.nix` compatibility registry lists
-generic target IDs for pinned Stylix. Stylix owns their implementations; the
-broker supplies temporary COSMIC and OpenCode v2 engines where pinned
-integrations are incompatible.
+generic target IDs for pinned Stylix. Stylix owns most generated target
+implementations, while the broker supplies its own generated engines for COSMIC,
+OpenCode v2 (`opencode-v2`), Home Manager Chromium and Brave (`chrome-theme`,
+distinct from NixOS Chromium), and T3 Code (`t3code`).
 
 Use `backend = "generated"` for the generated engine (Stylix for Stylix-backed
 targets), `backend = "native"` to require an allowed adapter, or

@@ -20,7 +20,9 @@ themeBroker = {
 };
 ```
 
-`auto` and `generated` select the `opencode-v2` engine. Inspect it at
+`generated` selects the `opencode-v2` engine explicitly; `auto` follows
+`policy.defaultBackend` and selects `opencode-v2` under the default policy when
+no eligible exact, auto-safe custom native adapter wins. Inspect the choice at
 `themeBroker.resolved.targets.opencode.engine`. The active native registry
 excludes pinned Catppuccin OpenCode because it writes v1 settings. An explicit
 `native` request requires a registered compatible custom adapter.
@@ -63,9 +65,10 @@ Move v2 CLI settings to the broker option using the
 [v2 settings reference](https://opencode.ai/v2/docs/cli/config): some field
 names differ. Server/project settings stay in `programs.opencode.settings`.
 
-The generated target disables the pinned Stylix and Catppuccin OpenCode
-writers. An unmanaged target (`targets.opencode.managed = false`) or disabled
-broker writes no broker-owned OpenCode files.
+Whenever the broker manages the `opencode` target (whether generated or via a
+custom native adapter), it disables both pinned Stylix and Catppuccin v1
+OpenCode writers. An unmanaged target (`targets.opencode.managed = false`) or
+disabled broker writes no broker-owned OpenCode files.
 
 After first installing the custom theme, restart OpenCode and inspect it with
 `/themes`. Valid CLI settings edits reload while the TUI runs.
@@ -83,4 +86,7 @@ inspection, so offline validation uses this reviewed local schema. The check
 generates a default selection for every registered variant, one for each
 declared per-variant accent, and representative named and role override
 combinations. The real Home Manager fixture checks settings composition and
-file ownership. Nix evaluation and activation never fetch theme definitions.
+file ownership. Separately from automated checks, manual smoke tests on
+OpenCode v2.0.12 verified the `/themes` picker and truecolor rendering for
+Blackbox `dark` and Catppuccin `latte`. Nix evaluation and activation never
+fetch theme definitions.

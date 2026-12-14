@@ -65,6 +65,11 @@
   # A registry entry may override its engine per platform (`engines`).
   engineOf = target:
     generatedRegistry.${target}.engines.${themeBrokerPlatform} or generatedRegistry.${target}.engine or "stylix";
+  paletteEngines = {
+    canicode = "Canicode";
+    opencode-v2 = "OpenCode v2";
+    t3code = "T3 Code";
+  };
   cosmicAvailable =
     lib.hasAttrByPath ["wayland" "desktopManager" "cosmic" "appearance"] options
     && cosmicLib != null;
@@ -155,12 +160,9 @@
       in
         resolved
         // {nativeOptions = targetCfg.nativeOptions;}
-        // lib.optionalAttrs (resolved.backend == "generated" && builtins.elem engine ["opencode-v2" "t3code"]) {
+        // lib.optionalAttrs (resolved.backend == "generated" && paletteEngines ? ${engine}) {
           inherit engine;
-          reasons =
-            if engine == "t3code"
-            then ["T3 Code generated target selected" "theme rendered from the broker's resolved semantic palette"]
-            else ["OpenCode v2 generated target selected" "theme rendered from the broker's resolved semantic palette"];
+          reasons = ["${paletteEngines.${engine}} generated target selected" "theme rendered from the broker's resolved semantic palette"];
         }
     )
     targetsCfg;
@@ -332,12 +334,12 @@
         managed = targetSelections ? opencode;
       }
     else {};
-  t3codeConfig =
+  environmentTheme = target:
     if themeBrokerPlatform == "homeManager"
     then
-      import ../targets/t3code.nix {
+      import ../targets/${target}.nix {
         inherit lib options selected;
-        enabled = targetSelections ? t3code && targetSelections.t3code.backend == "generated";
+        enabled = targetSelections ? ${target} && targetSelections.${target}.backend == "generated";
       }
     else {};
 in {
@@ -504,6 +506,6 @@ in {
     ++ generatedConfig generatedConfigTargets
     ++ disabledGeneratedConfig generatedConfigTargets
     ++ nativeConfig
-    ++ [cosmicConfig ghosttyConfig opencodeConfig t3codeConfig]
+    ++ [cosmicConfig ghosttyConfig opencodeConfig (environmentTheme "t3code") (environmentTheme "canicode")]
   ));
 }

@@ -23,6 +23,23 @@ CLI-settings composition and complete themes with broker accent/override
 fidelity. Re-enable Catppuccin's native adapter only after its pinned port
 supports v2. See [OpenCode v2 integration](opencode-v2.md).
 
+## Canicode
+
+Import `canicode.homeManagerModules.default` alongside the broker’s
+`homeModules.default`. With the broker enabled and a palette selected, set:
+
+```nix
+programs.canicode.enable = true;
+themeBroker.targets.canicode.backend = "generated";
+```
+
+`auto` also selects the `canicode` engine. The broker supplies a version 1
+environment theme using the same palette format as T3 Code. Canicode writes
+the file and applies the default to web and desktop clients once per change.
+Set `programs.canicode.settings.defaultTheme` to choose another default.
+`themeBroker.targets.canicode.managed = false` stops future updates without
+deleting existing preferences or theme files.
+
 ## T3 Code
 
 T3 Code environment themes are integrated through the `nix-t3code` Home Manager

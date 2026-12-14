@@ -15,6 +15,11 @@
     platforms = ["homeManager"];
     autoSafe = true;
   };
+  canicode = {
+    platforms = ["homeManager"];
+    autoSafe = true;
+    engine = "canicode";
+  };
   # Stylix owns the NixOS policy; the broker renders the Home Manager theme
   # extension itself, so the engine is chosen per platform.
   chromium = {

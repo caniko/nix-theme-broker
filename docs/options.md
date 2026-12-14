@@ -24,6 +24,7 @@ default on all three.
 | `targets.<id>.nativeOptions` | Adapter-declared values only: `name` for Gruvbox cursors, `transparent` for Gruvbox Neovim, and `profile` for Catppuccin profile targets. Unsupported values fail resolution instead of being ignored. |
 | `opencode.cliSettings` | Mergeable OpenCode v2 terminal preferences. With the Home Manager generated OpenCode target, writes `opencode/cli.json`; theme name and mode default to the broker selection. |
 | `targets.t3code` | Home Manager T3 Code environment theme. Requires the nix-t3code module (`programs.t3code.themes`): writes `programs.t3code.themes.theme-broker` and defaults `programs.t3code.defaultTheme` to `theme-broker`. |
+| `targets.canicode` | Home Manager [Canicode environment theme](upstream.md#canicode). Publishes `programs.canicode.themes.theme-broker` and defaults `programs.canicode.settings.defaultTheme` to `theme-broker`. |
 
 `selected`, `resolved`, and `generatedTargets` are read-only debug outputs.
 The public library exposes lowercase, hashtag, `0x`, and RGB color views and

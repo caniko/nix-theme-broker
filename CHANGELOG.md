@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add a Home Manager `canicode` target. It publishes the selected palette
+  for web and desktop and respects an explicit environment default.
+
 - Add Blackbox `pink` (dark) and `pink-light` (light) variants on a rose-pink
   ramp (`pink_primary #da5b8d` and #b8436c), with only the required `ui` roles
   and no accent axis; figures reuse the `dark`/`light` groups. The

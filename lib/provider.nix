@@ -91,15 +91,15 @@
 
   validateNamedReferences = providerId: variantId: named:
     lib.flatten (lib.mapAttrsToList (name: value:
-      if builtins.isString value && lib.hasPrefix "@" value
-      then [
-        (require providerId variantId ["named" name]
-          (!(builtins.isString (named.${lib.removePrefix "@" value} or null))
-            || !(lib.hasPrefix "@" (named.${lib.removePrefix "@" value} or "")))
-          "references must point to a literal color, not another reference")
-      ]
-      else [])
-    named);
+        if builtins.isString value && lib.hasPrefix "@" value
+        then [
+          (require providerId variantId ["named" name]
+            (!(builtins.isString (named.${lib.removePrefix "@" value} or null))
+              || !(lib.hasPrefix "@" (named.${lib.removePrefix "@" value} or "")))
+            "references must point to a literal color, not another reference")
+        ]
+        else [])
+      named);
 
   validateProjection = providerId: variantId: projectionName: projection: keys: let
     actual =

@@ -1,4 +1,6 @@
-{manifest ? import ./manifest.nix}:
+{
+  manifest ? import ./manifest.nix,
+}:
 map (
   item: {
     schema = "theme-broker.adapter/v1";

@@ -5,10 +5,11 @@
   themeLib = import ../../lib {inherit lib;};
   render = import ../../lib/renderers/opencode-v2.nix {inherit lib;};
   select = selection: themeLib.resolveSelection {inherit providers selection;};
-  variants = lib.concatMap (provider:
-    map (variant: select {inherit provider variant;})
-    (builtins.attrNames providers.${provider}.variants))
-  (builtins.attrNames providers);
+  variants =
+    lib.concatMap (provider:
+      map (variant: select {inherit provider variant;})
+      (builtins.attrNames providers.${provider}.variants))
+    (builtins.attrNames providers);
   syntaxKeys = ["comment" "keyword" "function" "variable" "string" "number" "type" "operator" "punctuation"];
   markdownKeys = ["text" "heading" "link" "linkText" "code" "blockQuote" "emphasis" "strong" "horizontalRule" "listItem" "listEnumeration" "image" "imageText" "codeBlock"];
   hues = ["gray" "red" "orange" "yellow" "green" "cyan" "blue" "purple" "accent" "interactive" "neutral"];
@@ -64,15 +65,16 @@
     };
   };
   overridden = render overrides;
-  accents = map (accent: let
-    selected = select {
-      provider = "catppuccin";
-      variant = "mocha";
-      inherit accent;
-    };
-  in
-    (render selected).dark.hue.accent."200" == selected.roles.ui.accent.withHashtag)
-  (builtins.attrNames providers.catppuccin.variants.mocha.accents);
+  accents =
+    map (accent: let
+      selected = select {
+        provider = "catppuccin";
+        variant = "mocha";
+        inherit accent;
+      };
+    in
+      (render selected).dark.hue.accent."200" == selected.roles.ui.accent.withHashtag)
+    (builtins.attrNames providers.catppuccin.variants.mocha.accents);
   black = render (select {
     provider = "blackbox";
     variant = "dark";

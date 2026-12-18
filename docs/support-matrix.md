@@ -53,6 +53,7 @@ Every listed adapter has an implemented renderer; machine-readable renderer and 
 | catppuccin-fcitx5 | catppuccin | fcitx5 | homeManager, nixos | official | f487f55be3ef07adbd74b6bb26522a9c16b64b46 |
 | catppuccin-firefox | catppuccin | firefox | homeManager | official | f487f55be3ef07adbd74b6bb26522a9c16b64b46 |
 | catppuccin-fish | catppuccin | fish | darwin, homeManager, nixos | official | f487f55be3ef07adbd74b6bb26522a9c16b64b46 |
+| catppuccin-foliate | catppuccin | foliate | homeManager | official | f487f55be3ef07adbd74b6bb26522a9c16b64b46 |
 | catppuccin-foot | catppuccin | foot | homeManager | official | f487f55be3ef07adbd74b6bb26522a9c16b64b46 |
 | catppuccin-forgejo | catppuccin | forgejo | nixos | official | f487f55be3ef07adbd74b6bb26522a9c16b64b46 |
 | catppuccin-freetube | catppuccin | freetube | homeManager | official | f487f55be3ef07adbd74b6bb26522a9c16b64b46 |

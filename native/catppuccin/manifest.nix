@@ -273,6 +273,18 @@
       profiles = false;
       rendererKind = "simple";
     };
+    foliate = {
+      id = "foliate";
+      optionPath = ["catppuccin" "foliate"];
+      platforms = ["homeManager"];
+      variants = "all";
+      accent = "none";
+      autoSafe = true;
+      trustTier = "official";
+      class = "simple";
+      profiles = false;
+      rendererKind = "simple";
+    };
     foot = {
       id = "foot";
       optionPath = ["catppuccin" "foot"];

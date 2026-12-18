@@ -10,6 +10,7 @@
   # nix-t3code owns these options; the stub keeps the test independent of that
   # flake input while matching its declared surface.
   t3codeStub = {...}: {
+    disabledModules = ["programs/t3code.nix"];
     options.programs.t3code = {
       themes = lib.mkOption {
         type = lib.types.attrsOf (pkgs.formats.json {}).type;

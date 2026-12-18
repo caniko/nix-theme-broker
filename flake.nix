@@ -563,13 +563,14 @@
         ];
         opencodeThemeInputs = let
           render = import ./lib/renderers/opencode-v2.nix {inherit lib;};
-          variantSelections = lib.concatMap (provider:
-            lib.concatMap (variant:
-              [{inherit provider variant;}]
-              ++ map (accent: {inherit provider variant accent;})
-              (builtins.attrNames (providers.${provider}.variants.${variant}.accents or {})))
-            (builtins.attrNames providers.${provider}.variants))
-          (builtins.attrNames providers);
+          variantSelections =
+            lib.concatMap (provider:
+              lib.concatMap (variant:
+                [{inherit provider variant;}]
+                ++ map (accent: {inherit provider variant accent;})
+                (builtins.attrNames (providers.${provider}.variants.${variant}.accents or {})))
+              (builtins.attrNames providers.${provider}.variants))
+            (builtins.attrNames providers);
           overrideSelections = lib.concatMap (variant:
             map (overrides: {
               provider = "gruvbox";

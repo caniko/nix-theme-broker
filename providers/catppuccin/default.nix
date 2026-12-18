@@ -32,13 +32,13 @@
     source = paletteData.${id};
     named =
       (lib.mapAttrs (name: value:
-        {
-          hex = value.hex;
-          sourceName = name;
-        }
-        // lib.optionalAttrs (value ? hsl) {hsl = value.hsl;}
-        // lib.optionalAttrs (value ? oklch) {oklch = value.oklch;})
-      source.colors)
+          {
+            hex = value.hex;
+            sourceName = name;
+          }
+          // lib.optionalAttrs (value ? hsl) {hsl = value.hsl;}
+          // lib.optionalAttrs (value ? oklch) {oklch = value.oklch;})
+        source.colors)
       // {
         # The semantic role is replaced by accentBindings during selection.
         # Keep a valid default reference so provider validation remains local.

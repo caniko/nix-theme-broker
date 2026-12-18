@@ -40,16 +40,17 @@ in
       providers = providerRows;
       adapters = adapterRows;
     };
-    variantRows = lib.concatMap (provider:
-      map (variant: {
-        provider = provider.id;
-        variant = variant.id;
-        appearance = variant.metadata.appearance or "unknown";
-        contrast = variant.metadata.contrast or "unknown";
-        accents = lib.concatStringsSep ", " variant.accents;
-      })
-      provider.variants)
-    providerRows;
+    variantRows =
+      lib.concatMap (provider:
+        map (variant: {
+          provider = provider.id;
+          variant = variant.id;
+          appearance = variant.metadata.appearance or "unknown";
+          contrast = variant.metadata.contrast or "unknown";
+          accents = lib.concatStringsSep ", " variant.accents;
+        })
+        provider.variants)
+      providerRows;
     markdown =
       "# Theme Broker support matrix\n\n"
       + "Generated from the provider and native-adapter registries.\n\n"

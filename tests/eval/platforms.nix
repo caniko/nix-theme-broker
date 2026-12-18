@@ -148,13 +148,14 @@
           base00 = result.config.stylix.base16Scheme.base00;
           backends = map (target: result.config.themeBroker.resolved.targets.${target}.backend) configTargets;
           adapters = map (target: result.config.themeBroker.resolved.targets.${target}.adapter) configTargets;
-          generatedEnabled = map (target:
-            if target == "opencode"
-            then !result.config.stylix.targets.opencode.enable && result.config.xdg.configFile ? "opencode/themes/theme-broker.json"
-            else if platform == "homeManager" && (target == "chromium" || target == "brave")
-            then builtins.length result.config.programs.${target}.extensions == 1
-            else result.config.stylix.targets.${target}.enable)
-          configTargets;
+          generatedEnabled =
+            map (target:
+              if target == "opencode"
+              then !result.config.stylix.targets.opencode.enable && result.config.xdg.configFile ? "opencode/themes/theme-broker.json"
+              else if platform == "homeManager" && (target == "chromium" || target == "brave")
+              then builtins.length result.config.programs.${target}.extensions == 1
+              else result.config.stylix.targets.${target}.enable)
+            configTargets;
           inherit selection;
         })
         selections
